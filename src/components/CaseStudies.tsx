@@ -43,7 +43,7 @@ function CaseStudyShell(p: ShellProps) {
         <div className="mt" data-rv>{Object.entries(p.meta).map(([k, v]) => <div key={k}><b>{k}</b>{v}</div>)}</div>
         <nav className="csn" aria-label="Case study sections">{nav.map(([id, l]) => <a key={id} href={`#${id}`}>{l}</a>)}</nav>
         {p.hero}
-        <div className="tl3" style={{ marginTop: 18 }}>{p.glance.map(([t, b]) => <div key={t} className="card"><h3 className="t">{t}</h3><p>{b}</p></div>)}</div>
+        <div className="tl3" style={{ marginTop: 18 }}>{p.glance.map(([t, b]) => <div key={t} className="card"><p className="t gt">{t}</p><p>{b}</p></div>)}</div>
       </div></section>
 
       <section id={`${p.prefix}-ov`}><div className="wrap">
@@ -104,7 +104,7 @@ function FlowGallery() {
           <div><div className="fl-s"><b>{f.stat}</b><span>{f.statLabel}</span></div><p>{f.summary}</p></div>
           <ul>{f.points.map((x) => <li key={x}>{x}</li>)}</ul>
         </div>
-        <button className="fl-i" onClick={() => setOpen(true)} aria-label={`Enlarge the ${f.title} flow`}>
+        <button className="fl-i" onClick={() => setOpen(true)} aria-label={`Click to enlarge the ${f.title} flow`}>
           <img src={f.src} alt={f.alt} loading="lazy" /><span>Click to enlarge</span>
         </button>
       </div>

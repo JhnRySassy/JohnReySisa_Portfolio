@@ -34,10 +34,11 @@ export const skills = [
   new SkillGroup('ex', 'Exploring', ['Blender', '3D modeling']),
 ];
 
+export const CERT_ASSETS = `${import.meta.env.BASE_URL}certificates/`;
 export const certificates = [
   new Certificate('g', 'GOOGLE', 'Google UX Design Professional Certificate', 'Seven courses: research, wireframing, prototyping, testing, portfolio.', '2024', '#00abf1'),
-  new Certificate('u1', 'UX+ CONFERENCE', 'UX+ Conference 2025', 'Concept event website for speakers, schedules, and sessions.', '2025', '#6b5cff'),
-  new Certificate('u2', 'UX+AI CONFERENCE', 'UX+AI Conference 2026', 'Attended at SMX Convention Center Manila on AI in UX and product design.', '2026', '#10141b'),
+  new Certificate('u1', 'UX+ CONFERENCE', 'UX+ Conference 2025', 'Certificate of attendance. September 14, 2025, SMX Convention Center, Pasay City.', '2025', '#6b5cff', CERT_ASSETS + 'ux-plus-2025.webp'),
+  new Certificate('u2', 'UX+AI CONFERENCE', 'UX+AI Conference 2026', 'Certificate of attendance. September 6, 2026, SMX Convention Center, Pasay City.', '2026', '#10141b', CERT_ASSETS + 'uxai-2026.webp'),
 ];
 
 export const decisions = [
@@ -194,4 +195,32 @@ export const auraPhones = [
   new Shot('ap1', 'Home', 'The hero at phone size.', AURA_ASSETS + 'phone-home.webp'),
   new Shot('ap2', 'Scent popup', 'Details without leaving the page.', AURA_ASSETS + 'phone-popup.webp'),
   new Shot('ap3', 'Bag', 'The three-step bag on a small screen.', AURA_ASSETS + 'phone-bag.webp'),
+];
+
+/* ---------- Lab: accessibility ---------- */
+export const ACCENT = '#00abf1';
+export const ON_ACCENT = '#03121b';
+/** Mirrors the theme tokens in styles.css. */
+export const palettes = {
+  light: { name: 'Light', bg: '#f4f6fa', card: '#ffffff', fg: '#0b1220', mut: '#505c70', ink: '#0077ad' },
+  dark: { name: 'Dark', bg: '#070b14', card: '#0f1626', fg: '#eef2fa', mut: '#9aa6bb', ink: '#5ad0ff' },
+} as const;
+/** Real results: Lighthouse on the home page (mobile and desktop) and the WExData page; axe-core on all seven pages in light and dark. */
+export const auditResults = {
+  date: 'November 29, 2026',
+  note: 'Automated tools cannot judge everything, so the checks below are manual.',
+  lighthouse: { accessibility: 100 },
+  axe: { violations: 0, scans: 14 },
+};
+export const a11yChecks: Array<{ title: string; detail: string; ok: boolean }> = [
+  { ok: true, title: 'Skip link', detail: 'Press Tab once on any page and “Skip to content” appears first.' },
+  { ok: true, title: 'Visible focus', detail: 'Every interactive element shows a 3px focus ring in the accent text color, which keeps at least 3:1 against the page in both themes. The first version was too faint on the light theme, so I changed it.' },
+  { ok: true, title: 'Keyboard use', detail: 'The menu, tabs, chat, and the certificate and diagram viewers all work from the keyboard. Viewers take focus, keep it, close with Esc, and hand focus back to the button that opened them.' },
+  { ok: true, title: 'Contrast', detail: 'Every text pair passes AA in both themes (table above). Form field borders were faint, so I raised them to a high-contrast color.' },
+  { ok: true, title: 'Reduced motion', detail: 'With reduced motion on, the intro, smooth scrolling, reveal animations, and the custom cursor are all switched off.' },
+  { ok: true, title: 'Structure', detail: 'One h1 per page, no skipped heading levels, real landmarks, and the page language is set. axe reports no issues.' },
+  { ok: true, title: 'Images', detail: 'Images have text alternatives, and purely decorative graphics are hidden from screen readers.' },
+  { ok: false, title: 'Video captions', detail: 'The prototype video has on-screen chapter labels but no captions or transcript yet.' },
+  { ok: false, title: 'Flow diagrams as text', detail: 'The four user flows are images. Their alt text gives the gist, but a full text version of each flow is still to be written.' },
+  { ok: false, title: 'Screen reader pass', detail: 'I have not yet done a manual VoiceOver and NVDA pass. Automated tools cannot judge reading order or announcements.' },
 ];

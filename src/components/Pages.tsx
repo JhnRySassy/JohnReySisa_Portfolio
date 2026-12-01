@@ -7,7 +7,7 @@ export function AboutPage() {
   return (
     <>
       <section style={{ paddingTop: 120 }}><div className="wrap">
-        <Head k="About me" title="Designing clarity for complex work." />
+        <Head h1 k="About me" title="Designing clarity for complex work." />
         <div className="abg">
           <div className="photo"><Ph label="Your photo" sq /></div>
           <div className="ab" data-rv>
@@ -53,16 +53,16 @@ export function AboutPage() {
 export function WorksPage() {
   return (
     <section style={{ paddingTop: 120 }}><div className="wrap">
-      <Head k="Works" title="Selected case studies." />
+      <Head h1 k="Works" title="Selected case studies." />
       <div className="wg">
         <article className="card wk" data-rv>
           <div className="stg"><MockWindow /></div>
-          <div className="tx"><h3>{wexdata.name}</h3><div className="sb">{wexdata.subtitle}</div><p>{wexdata.summary}</p><Tags project={wexdata} />
+          <div className="tx"><h2 className="wk-h">{wexdata.name}</h2><div className="sb">{wexdata.subtitle}</div><p>{wexdata.summary}</p><Tags project={wexdata} />
             <a className="btn" href={wexdata.href}>Read the full case study</a></div>
         </article>
         <article className="card wk" data-rv>
           <div className="stg"><div className="ae">{aura.name}</div></div>
-          <div className="tx"><h3>{aura.name}</h3><div className="sb">{aura.subtitle}</div><p>{aura.summary}</p><Tags project={aura} />
+          <div className="tx"><h2 className="wk-h">{aura.name}</h2><div className="sb">{aura.subtitle}</div><p>{aura.summary}</p><Tags project={aura} />
             <a className="btn" href={aura.href}>Read the full case study</a></div>
         </article>
         <div className="card soon" data-rv>Next case study<br />coming soon</div>

@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { ReactNode } from 'react';
 import type { Decision, Project } from '../domain/models';
 
@@ -35,8 +36,8 @@ export function Tags({ project }: { project: Project }) {
   return <div className="pl">{project.tags.map((t) => <span key={t}>{t}</span>)}</div>;
 }
 
-export function Head({ k, title }: { k: string; title: string }) {
-  return <><div className="k" data-rv>{k}</div><h2 data-rv>{title}</h2></>;
+export function Head({ k, title, h1 }: { k: string; title: string; h1?: boolean }) {
+  return <><div className="k" data-rv>{k}</div>{h1 ? <h1 className="pg-h" data-rv>{title}</h1> : <h2 data-rv>{title}</h2>}</>;
 }
 
 export function DecisionTabs({ items }: { items: Decision[] }) {
@@ -69,16 +70,25 @@ export function PhonePh({ label }: { label: string }) {
 
 /** Full-screen viewer for wide diagrams: scroll to pan, Esc or click outside to close. */
 export function Lightbox({ src, alt, onClose, narrow }: { src: string; alt: string; onClose: () => void; narrow?: boolean }) {
+  const closeBtn = useRef<HTMLButtonElement>(null);
+  const cb = useRef(onClose);
+  cb.current = onClose;
   useEffect(() => {
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    const prev = document.activeElement as HTMLElement | null;
+    closeBtn.current?.focus();
+    const key = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') cb.current();
+      if (e.key === 'Tab') { e.preventDefault(); closeBtn.current?.focus(); } // the close button is the only stop
+    };
     addEventListener('keydown', key);
     document.documentElement.classList.add('lb-open');
-    return () => { removeEventListener('keydown', key); document.documentElement.classList.remove('lb-open'); };
-  }, [onClose]);
-  return (
+    return () => { removeEventListener('keydown', key); document.documentElement.classList.remove('lb-open'); prev?.focus?.(); };
+  }, []);
+  return createPortal(
     <div className={`lb${narrow ? ' lb-n' : ''}`} role="dialog" aria-modal="true" aria-label={alt} data-native-scroll onClick={onClose}>
-      <button className="lb-x" aria-label="Close" onClick={onClose}>&times;</button>
+      <button ref={closeBtn} className="lb-x" aria-label="Close" onClick={onClose}>&times;</button>
       <div className="lb-s" onClick={(e) => e.stopPropagation()}><img src={src} alt={alt} /></div>
-    </div>
+    </div>,
+    document.body,
   );
 }

@@ -6,6 +6,7 @@ import { Footer, Header } from './components/Chrome';
 import { Preloader } from './components/Preloader';
 import { HomePage } from './components/Home';
 import { AuraCaseStudyPage, CaseStudyPage } from './components/CaseStudies';
+import { AccessibilityPage, SystemPage } from './components/LabPages';
 import { AboutPage, ContactCta, WorksPage } from './components/Pages';
 
 const TITLES = {
@@ -14,6 +15,8 @@ const TITLES = {
   works: 'Works | John Rey Sisa',
   wexdata: 'WExData case study | John Rey Sisa',
   aura: 'Aura & Essence case study | John Rey Sisa',
+  system: 'Design system lab | John Rey Sisa',
+  a11y: 'Accessibility report | John Rey Sisa',
 } as const;
 
 export default function App() {
@@ -40,13 +43,16 @@ export default function App() {
   return (
     <>
       <Preloader />
+      <a className="skip" href="#top" data-inspect-ignore>Skip to content</a>
       <Header />
-      <main id="top">
+      <main id="top" tabIndex={-1}>
         {route.view === 'home' && <HomePage />}
         {route.view === 'about' && <AboutPage />}
         {route.view === 'works' && <WorksPage />}
         {route.view === 'wexdata' && <CaseStudyPage />}
         {route.view === 'aura' && <AuraCaseStudyPage />}
+        {route.view === 'system' && <SystemPage />}
+        {route.view === 'a11y' && <AccessibilityPage />}
         <ContactCta />
       </main>
       <Footer />

@@ -26,7 +26,7 @@ export class ProcessStep extends Entity {
   constructor(id: string, readonly title: string, readonly body: string) { super(id); }
 }
 export class Certificate extends Entity {
-  constructor(id: string, readonly issuer: string, readonly title: string, readonly note: string, readonly year: string, readonly color: string) { super(id); }
+  constructor(id: string, readonly issuer: string, readonly title: string, readonly note: string, readonly year: string, readonly color: string, readonly image?: string) { super(id); }
 }
 export class Decision extends Entity {
   constructor(id: string, readonly label: string, readonly problem: string, readonly decision: string) { super(id); }
