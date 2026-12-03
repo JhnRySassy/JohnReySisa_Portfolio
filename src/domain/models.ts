@@ -64,3 +64,14 @@ export class BrandColor extends Entity {
 export class BrandFont extends Entity {
   constructor(id: string, readonly role: string, readonly family: string) { super(id); }
 }
+
+export class Persona extends Entity {
+  constructor(
+    id: string, readonly name: string, readonly role: string, readonly intro: string,
+    readonly goals: string[], readonly frustrations: string[], readonly tasks: string[], readonly answer: string,
+  ) { super(id); }
+  get initials(): string { return this.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase(); }
+}
+export class Metric extends Entity {
+  constructor(id: string, readonly value: string, readonly label: string) { super(id); }
+}

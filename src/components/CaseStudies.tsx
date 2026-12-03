@@ -2,10 +2,36 @@ import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import {
   AURA_LOGOS, AURA_URL, WEX, aura, auraDecisions, auraHero, auraNext, auraPhones, auraReflections, auraShots, brandColors, brandFonts,
-  chapters, decisions, flows, profile, reflections, research, shots, wexNext, wexdata,
+  auraNumbers, auraPersonas, chapters, decisions, flows, profile, reflections, research, shots, wexImpact, wexNext, wexNumbers, wexPersonas, wexdata,
 } from '../domain/data';
-import type { Shot } from '../domain/models';
+import type { Metric, Persona, Shot } from '../domain/models';
 import { DecisionTabs, Head, Lightbox, Note } from './Shared';
+
+/* ---------------------------------------------------------------- shared pieces */
+function PersonaCard({ p }: { p: Persona }) {
+  return (
+    <article className="card persona" data-rv>
+      <div className="pr-h"><span className="mono">{p.initials}</span><div><h3>{p.name}</h3><small>{p.role}</small></div></div>
+      <p className="pr-i">{p.intro}</p>
+      <div className="pr-g">
+        <div><h4>Goals</h4><ul>{p.goals.map((g) => <li key={g}>{g}</li>)}</ul></div>
+        <div><h4>Frustrations</h4><ul>{p.frustrations.map((g) => <li key={g}>{g}</li>)}</ul></div>
+      </div>
+      <div><h4>Key tasks</h4><div className="pl" style={{ margin: 0 }}>{p.tasks.map((t) => <span key={t}>{t}</span>)}</div></div>
+      <div className="pr-a"><h4>How the design answers</h4><p>{p.answer}</p></div>
+    </article>
+  );
+}
+
+function Numbers({ title, note, items }: { title: string; note: string; items: Metric[] }) {
+  return (
+    <div className="num" data-rv>
+      <h3>{title}</h3>
+      <div className="num-g">{items.map((m) => <div key={m.id}><b>{m.value}</b><span>{m.label}</span></div>)}</div>
+      <p>{note}</p>
+    </div>
+  );
+}
 
 /* ---------------------------------------------------------------- shared template */
 interface ShellProps {
@@ -16,6 +42,9 @@ interface ShellProps {
   hero: ReactNode;
   glance: ReadonlyArray<readonly [string, string]>;
   overview: { title: string; paragraphs: string[]; quote: string };
+  personas: Persona[];
+  personaTitle: string;
+  personaNote: string;
   nav: ReadonlyArray<readonly [string, string]>;
   reflections: ReadonlyArray<ReadonlyArray<string>>;
   next: string[];
@@ -32,7 +61,7 @@ function CaseStudyShell(p: ShellProps) {
     const words = (root.current?.innerText ?? '').trim().split(/\s+/).length;
     setMins(Math.max(1, Math.round(words / 200)));
   }, []);
-  const nav: ReadonlyArray<readonly [string, string]> = [[`${p.prefix}-ov`, 'Overview'], ...p.nav, [`${p.prefix}-ref`, 'Reflection'], [`${p.prefix}-next`, 'Next steps']];
+  const nav: ReadonlyArray<readonly [string, string]> = [[`${p.prefix}-ov`, 'Overview'], [`${p.prefix}-who`, 'Personas'], ...p.nav, [`${p.prefix}-ref`, 'Reflection'], [`${p.prefix}-next`, 'Next steps']];
   return (
     <div ref={root}>
       <section style={{ paddingTop: 116 }}><div className="wrap">
@@ -50,6 +79,12 @@ function CaseStudyShell(p: ShellProps) {
         <Head k="Overview" title={p.overview.title} />
         {p.overview.paragraphs.map((t) => <p key={t} className="csp" data-rv>{t}</p>)}
         <div className="call" data-rv>{p.overview.quote}</div>
+      </div></section>
+
+      <section id={`${p.prefix}-who`}><div className="wrap">
+        <Head k="Who it’s for" title={p.personaTitle} />
+        <div className="pgrid">{p.personas.map((x) => <PersonaCard key={x.id} p={x} />)}</div>
+        <p className="cap" data-rv style={{ color: 'var(--mut)', marginTop: 14, maxWidth: '70ch' }}>{p.personaNote}</p>
       </div></section>
 
       {p.children}
@@ -149,6 +184,9 @@ export function CaseStudyPage() {
         ],
         quote: 'My job wasn’t to replace it. It was to restructure the experience and keep every business rule intact.',
       }}
+      personas={wexPersonas}
+      personaTitle="Two people, one system."
+      personaNote="These are composite personas based on the roles WExData serves and my audit of the system. They are not real individuals, and I would validate them with interviews."
       nav={[['cs-dec', 'Decisions'], ['cs-flows', 'User flows'], ['cs-res', 'Research'], ['cs-screens', 'Screens'], ['cs-out', 'Outcome']]}
       reflections={reflections}
       next={wexNext}
@@ -184,7 +222,8 @@ export function CaseStudyPage() {
           <div className="card" data-rv><h3>One consistent system</h3><p>Shared components and patterns carry across Operations and Customer Service.</p></div>
           <div className="card" data-rv><h3>Ready to grow</h3><p>New modules can be added without another restructuring.</p></div>
         </div>
-        <div className="mtr"><div className="card"><b>&mdash;%</b><span>reduction in steps to complete a common task</span></div><div className="card"><b>&mdash;</b><span>modules consolidated into clearer categories</span></div></div>
+        <Numbers title="By the numbers" note="Counted from my user flows and the prototype. This is the scope of the work, not a before-and-after claim." items={wexNumbers} />
+        {wexImpact.length > 0 && <Numbers title="Measured impact" note="Measured with real users, before and after." items={wexImpact} />}
       </div></section>
     </CaseStudyShell>
   );
@@ -270,6 +309,9 @@ export function AuraCaseStudyPage() {
         paragraphs: ['Aura & Essence is my own fragrance business. I wanted an online store that felt as considered as the scents themselves, and an admin that answers the owner’s real questions: what’s selling, what it costs, and what I’m actually earning.'],
         quote: 'Every screen had to match how the business really operates.',
       }}
+      personas={auraPersonas}
+      personaTitle="Two people, one store."
+      personaNote="Mika is a composite shopper, not a real customer. The owner persona is real: it is me."
       nav={[['as-feat', 'What I built'], ['as-dec', 'Decisions'], ['as-brand', 'Brand'], ['as-mobile', 'Mobile'], ['as-admin', 'Admin'], ['as-scr', 'Desktop']]}
       reflections={auraReflections}
       next={auraNext}
@@ -282,6 +324,7 @@ export function AuraCaseStudyPage() {
           <div className="card" data-rv><h3>Bag and checkout</h3><ul><li>Three steps: Bag, Details, Review</li><li>Delivery or meetup; cash on delivery, meetup, or GCash</li><li>Order ID with built-in order tracking</li></ul></div>
           <div className="card" data-rv><h3>Admin</h3><ul><li>Dashboard with revenue, top products, and low stock</li><li>Inventory, restock history, and sizes per scent</li><li>Reports: profit per product, expenses, monthly summary</li></ul></div>
         </div>
+        <Numbers title="By the numbers" note="Counted from the product catalog and the admin. This is the scope of the build, not a sales claim." items={auraNumbers} />
       </div></section>
 
       <section id="as-dec"><div className="wrap">

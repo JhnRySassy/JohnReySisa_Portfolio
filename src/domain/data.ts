@@ -1,4 +1,4 @@
-import { BrandColor, BrandFont, Certificate, Chapter, Decision, Flow, Principle, ProcessStep, Profile, Project, Shot, SkillGroup, Strength, TimelineEvent } from './models';
+import { BrandColor, BrandFont, Certificate, Chapter, Decision, Flow, Metric, Persona, Principle, ProcessStep, Profile, Project, Shot, SkillGroup, Strength, TimelineEvent } from './models';
 import { QuickReply } from '../core/ChatEngine';
 
 export const profile = new Profile('John Rey Sisa', 'UX/UI designer', 'johnreysisa1@gmail.com', 'https://www.facebook.com/jhnrysisa/', 'Philippines');
@@ -225,3 +225,48 @@ export const a11yChecks: Array<{ title: string; detail: string; ok: boolean }> =
   { ok: false, title: 'Flow diagrams as text', detail: 'The four user flows are images. Their alt text gives the gist, but a full text version of each flow is still to be written.' },
   { ok: false, title: 'Screen reader pass', detail: 'I have not yet done a manual VoiceOver and NVDA pass. Automated tools cannot judge reading order or announcements.' },
 ];
+
+/* ---------- Personas (composites based on the roles each product serves, not real individuals) ---------- */
+export const wexPersonas = [
+  new Persona('p1', 'Rina', 'Operations team member',
+    'Scans, prepares, and dispatches shipments at a branch or gateway, all day.',
+    ['Scan each HWB at the right checkpoint without hunting for the screen', 'See what is missing before a shipment moves on', 'Print manifests and close out the day\u2019s dispatch'],
+    ['Reaching a scan screen meant going through several modules', 'Dense screens hid the one number that mattered', 'Every module handled forms a little differently'],
+    ['Inbound / outbound scan', 'HWB preparation', 'Manage dispatch', 'Print manifests'],
+    'Operations is one module with task-based categories (Scan, SDR, HWB, Dispatch, Settings). The dashboard leads with the no-scan list, and every form follows the same save, confirm, and toast pattern.'),
+  new Persona('p2', 'Marco', 'Customer service agent',
+    'Books shipments and answers the question every caller asks: where is my parcel?',
+    ['Check the service area and book a shipment in one pass', 'Answer \u201cwhere is it?\u201d without leaving the page', 'Quote a rate between two stations'],
+    ['Related functions were scattered, so Booking, Trace, and Rates felt like separate tools', 'Finding a shipment\u2019s status mid-call took too long', 'Patterns changed from module to module'],
+    ['Booking', 'Quick Track', 'Rate calculator', 'QSR'],
+    'Customer Service groups Booking, Trace, Rates, and QSR together. Quick Track in the top bar shows a shipment\u2019s status and timeline from anywhere in the system.'),
+];
+export const auraPersonas = [
+  new Persona('p3', 'Mika', 'First-time shopper',
+    'Finds a small fragrance brand on her phone and has to choose a scent she cannot smell.',
+    ['Narrow down a scent by how she wants to feel', 'Know the price and what is in the bag before committing', 'Pay in a way she already trusts'],
+    ['She cannot smell it, so she needs help choosing', 'Long, form-heavy checkouts make her hesitate', 'Not sure a small brand is dependable'],
+    ['Browse a line', 'Open a scent for its notes', 'Add to bag and check out', 'Track an order'],
+    'A scent finder and weather filters, a popup with notes and longevity at a glance, a three-step bag with a running summary, cash on delivery, meetup, or GCash, and an Order ID she can track.'),
+  new Persona('p4', 'John Rey', 'The owner (this one is me)',
+    'Runs Aura & Essence, packs the orders, and needs to know if the business is really earning.',
+    ['See what is selling and what is running low', 'Add a new bottle size without re-entering the scent', 'Know true net profit'],
+    ['Spreadsheets for orders and expenses', 'Retyping scent details for every size', 'Notifications that could not be trusted'],
+    ['Review orders', 'Restock inventory', 'Log expenses', 'Edit homepage sections'],
+    'An admin with a dashboard, inventory and restock history, linked sizes per scent, and reports for profit per product, expenses, and a monthly summary.'),
+];
+/* ---------- Numbers: counted from the flows, the prototype, and the code. Scope, not impact. ---------- */
+export const wexNumbers = [
+  new Metric('n1', '3 + 11', 'modules and pages in the navigation'),
+  new Metric('n2', '12', 'shipment checkpoints mapped from booking to delivery'),
+  new Metric('n3', '4', 'end-to-end user flows documented'),
+  new Metric('n4', '10', 'screens in the 71-second prototype tour'),
+];
+export const auraNumbers = [
+  new Metric('n5', '10', 'signature scents in two lines'),
+  new Metric('n6', '11', 'admin sections, from orders to reports'),
+  new Metric('n7', '2', 'bottle sizes per scent, linked'),
+  new Metric('n8', '2', 'themes, dark and light'),
+];
+/** Measured impact. Leave empty until there are real before and after measurements; the section only shows when this has items. */
+export const wexImpact: Metric[] = [];
