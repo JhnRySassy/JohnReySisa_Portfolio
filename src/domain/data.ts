@@ -12,7 +12,7 @@ export const principles = [
 export const wexdata = new Project('wexdata', 'WExData', 'Logistics data management system',
   'An internal logistics platform that turns complex operational workflows into an organized, intuitive experience, so teams can manage data, monitor operations, and complete daily tasks faster.',
   ['UX design', 'UI design', 'User research', 'Figma'],
-  { Client: 'WExpress | Wide Wide World Express', Duration: 'January 2025 to present', Platform: 'Web application', 'My role': 'UI/UX designer', Scope: 'Research, UX, design system, interactive prototype', Tool: 'Figma' });
+  { Client: 'WExpress | Wide Wide World Express', Duration: 'January 2025 to present', Platform: 'Web application', 'My role': 'UI/UX designer', Scope: 'Research, UX, design system, interactive prototype', Tool: 'Figma' }, `${import.meta.env.BASE_URL}case-studies/wexdata/cover.webp`);
 
 export const steps = [
   new ProcessStep('1', 'Project overview', 'Who it\u2019s for, what it has to do, and where the scope ends.'),
@@ -104,7 +104,7 @@ export const learning = [
 export const aura = new Project('aura', 'Aura & Essence', 'Fragrance storefront and admin',
   'A branded online storefront and admin dashboard for my own fragrance business, designed around how the shop really operates: no shipping, several bottle sizes per scent, and clear profit tracking.',
   ['UX design', 'UI design', 'E-commerce', 'Admin dashboard'],
-  { Type: 'Personal venture', Role: 'Founder and designer', Platform: 'Web storefront and admin', Scope: 'Storefront UX/UI, cart and checkout, admin dashboard', Stack: 'HTML, CSS, JavaScript, Supabase', Status: 'Live' });
+  { Type: 'Personal venture', Role: 'Founder and designer', Platform: 'Web storefront and admin', Scope: 'Storefront UX/UI, cart and checkout, admin dashboard', Stack: 'HTML, CSS, JavaScript, Supabase', Status: 'Live' }, `${import.meta.env.BASE_URL}case-studies/aura/cover.webp`);
 export const AURA_URL = 'https://aura-essence-website.vercel.app/';
 export const auraDecisions = [
   new Decision('a1', 'Mood first', 'A fragrance can\u2019t be smelled online, so the first screen has to carry the feeling of the brand.', 'I built the hero around the brand\u2019s own product photography on a dark, gold-accented page, with the name set large in Cormorant Garamond, so the mood lands before anyone reads a word.'),
@@ -183,8 +183,9 @@ export const auraNext = [
 /* ---------- Aura & Essence: real screens from the site ---------- */
 export const AURA_ASSETS = `${import.meta.env.BASE_URL}case-studies/aura/`;
 export const AURA_LOGOS = { gold: AURA_ASSETS + 'ae-logo-gold.svg', black: AURA_ASSETS + 'ae-logo-black.svg' };
-export const auraHero = new Shot('ah', 'Storefront', 'The homepage: photography first, with the brand name set large.', AURA_ASSETS + 'storefront-hero.webp');
+export const auraHero = new Shot('ah', 'Aura & Essence', 'The storefront on a laptop and on phones.', AURA_ASSETS + 'cover.webp');
 export const auraShots = [
+  new Shot('as0', 'Homepage', 'Photography first, with the brand name set large.', AURA_ASSETS + 'storefront-hero.webp'),
   new Shot('as1', 'Two lines, one house', 'The black cap line for him and the gold cap line for her.', AURA_ASSETS + 'collection.webp'),
   new Shot('as2', 'Shop a line', 'Search, scent-profile and weather filters, and favorites.', AURA_ASSETS + 'product-grid.webp'),
   new Shot('as3', 'Scent popup', 'Notes, longevity, projection and strength at a glance, and add to bag.', AURA_ASSETS + 'scent-popup.webp'),

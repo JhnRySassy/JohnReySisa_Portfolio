@@ -1,7 +1,7 @@
 import { services } from '../core/services';
 import { useObservable } from '../hooks';
 import { aura, learning, profile, story, strengths, timeline, wexdata, workStyle } from '../domain/data';
-import { Head, MockWindow, Ph, Tags } from './Shared';
+import { Head, Ph, Tags } from './Shared';
 
 export function AboutPage() {
   return (
@@ -40,8 +40,8 @@ export function AboutPage() {
 
       <section><div className="wrap">
         <Head k="Beyond client work" title="My own brand." />
-        <article className="card wk" data-rv>
-          <div className="stg"><div className="ae">{aura.name}</div></div>
+        <article className="card wk h" data-rv>
+          <div className="stg cv"><img className="cvr" src={aura.cover} alt="Aura & Essence storefront on a laptop and three phones" loading="lazy" /></div>
           <div className="tx"><h3>{aura.name}</h3><div className="sb">{aura.subtitle}</div><p>{aura.summary}</p>
             <a className="btn" href={aura.href}>Read the case study</a></div>
         </article>
@@ -56,12 +56,12 @@ export function WorksPage() {
       <Head h1 k="Works" title="Selected case studies." />
       <div className="wg">
         <article className="card wk" data-rv>
-          <div className="stg"><MockWindow /></div>
+          <div className="stg cv"><img className="cvr" src={wexdata.cover} alt="WExData on two laptops, with a Quick Track card" loading="lazy" /></div>
           <div className="tx"><h2 className="wk-h">{wexdata.name}</h2><div className="sb">{wexdata.subtitle}</div><p>{wexdata.summary}</p><Tags project={wexdata} />
             <a className="btn" href={wexdata.href}>Read the full case study</a></div>
         </article>
         <article className="card wk" data-rv>
-          <div className="stg"><div className="ae">{aura.name}</div></div>
+          <div className="stg cv"><img className="cvr" src={aura.cover} alt="Aura & Essence storefront on a laptop and three phones" loading="lazy" /></div>
           <div className="tx"><h2 className="wk-h">{aura.name}</h2><div className="sb">{aura.subtitle}</div><p>{aura.summary}</p><Tags project={aura} />
             <a className="btn" href={aura.href}>Read the full case study</a></div>
         </article>

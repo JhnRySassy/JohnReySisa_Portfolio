@@ -80,7 +80,7 @@ function PrototypeVideo() {
   const seek = (at: number) => { const el = v.current; if (!el) return; el.currentTime = at; void el.play(); };
   return (
     <div className="pv" data-rv>
-      <video ref={v} controls playsInline preload="metadata" poster={`${WEX}prototype-poster.webp`} onTimeUpdate={(e) => setT(e.currentTarget.currentTime)}>
+      <video ref={v} controls playsInline preload="metadata" poster={wexdata.cover} onTimeUpdate={(e) => setT(e.currentTarget.currentTime)}>
         <source src={`${WEX}prototype-tour.mp4`} type="video/mp4" />
       </video>
       <div className="pv-c" role="tablist" aria-label="Video chapters">

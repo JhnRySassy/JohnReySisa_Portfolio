@@ -4,7 +4,7 @@ import { services } from '../core/services';
 import { useObservable } from '../hooks';
 import { certificates, principles, profile, skills, steps, wexdata } from '../domain/data';
 import type { Certificate } from '../domain/models';
-import { Lightbox, MockWindow } from './Shared';
+import { Lightbox } from './Shared';
 
 const CHIPS: ReadonlyArray<readonly [string, number, number, number]> = [
   ['Shipments', 44, 66, -9], ['Fleet', -30, 88, 12], ['Routes', -50, 42, -14],
@@ -128,7 +128,7 @@ function FeaturedWork() {
       <div className="k" data-rv>Featured case study</div>
       <h2 data-rv>Turning operational complexity into a daily tool.</h2>
       <article className="card work" data-rv>
-        <div className="stg"><MockWindow /></div>
+        <div className="stg cv"><img className="cvr" src={wexdata.cover} alt="WExData on two laptops, with a Quick Track card" loading="lazy" /></div>
         <div className="inf">
           <h3>{wexdata.name}</h3>
           <div className="sb">{wexdata.subtitle}</div>

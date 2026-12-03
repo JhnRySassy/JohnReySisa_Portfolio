@@ -34,7 +34,7 @@ export class Decision extends Entity {
 export class Project extends Entity {
   constructor(
     id: string, readonly name: string, readonly subtitle: string, readonly summary: string,
-    readonly tags: string[], readonly meta: Record<string, string>,
+    readonly tags: string[], readonly meta: Record<string, string>, readonly cover?: string,
   ) { super(id); }
   get href(): string { return `#${this.id}`; }
 }
